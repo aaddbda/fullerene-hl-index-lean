@@ -1,0 +1,40 @@
+{
+  "benchmark": "C80_all_31924_openmp_scaling",
+  "matrix_size": 80,
+  "buffer_bytes": 10247619,
+  "note": "CPU OpenMP Householder tred2 + Wilkinson-shifted tql1; ROCm HIP headers (hip/hip_runtime.h) are not installed in this environment.",
+  "results": [
+    {
+      "threads": 1,
+      "count": 31924,
+      "elapsed_s": 7.0239,
+      "graphs_per_sec": 4545.1,
+      "max_R": 0.49694376166961624,
+      "speedup_vs_1t": 1.0
+    },
+    {
+      "threads": 4,
+      "count": 31924,
+      "elapsed_s": 2.047,
+      "graphs_per_sec": 15595.5,
+      "max_R": 0.49694376166961624,
+      "speedup_vs_1t": 3.43
+    },
+    {
+      "threads": 12,
+      "count": 31924,
+      "elapsed_s": 1.0765,
+      "graphs_per_sec": 29656.0,
+      "max_R": 0.49694376166961624,
+      "speedup_vs_1t": 6.52
+    },
+    {
+      "threads": 24,
+      "count": 31924,
+      "elapsed_s": 0.7787,
+      "graphs_per_sec": 40998.0,
+      "max_R": 0.49694376166961624,
+      "speedup_vs_1t": 9.02
+    }
+  ]
+}

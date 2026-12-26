@@ -1,0 +1,321 @@
+{
+  "arxiv": {
+    "2603.27434": {
+      "id_versioned": "2603.27434v1",
+      "title": "Bounds on median eigenvalues of graphs of bounded degree",
+      "authors": [
+        "Hricha Acharya",
+        "Zilin Jiang",
+        "Shengtong Zhang"
+      ],
+      "published": "2026-03-28",
+      "updated": "2026-03-28",
+      "journal_ref": "",
+      "doi": "",
+      "comment": "16 pages, 1 figure"
+    },
+    "2608.09353": {
+      "id_versioned": "2608.09353v1",
+      "title": "The Sharp Upper Bounds for the Median Eigenvalues of Graphs",
+      "authors": [
+        "Zhengbo Chen",
+        "Yuzhenni Wang",
+        "Xiao-Dong Zhang"
+      ],
+      "published": "2026-08-10",
+      "updated": "2026-08-10",
+      "journal_ref": "",
+      "doi": "",
+      "comment": "15 pages, 1 figure"
+    },
+    "1401.1865": {
+      "id_versioned": "1401.1865v1",
+      "title": "Median eigenvalues and the HOMO-LUMO index of graphs",
+      "authors": [
+        "Bojan Mohar"
+      ],
+      "published": "2014-01-09",
+      "updated": "2014-01-09",
+      "journal_ref": "",
+      "doi": "",
+      "comment": "Submitted in September 2012"
+    },
+    "2601.01482": {
+      "id_versioned": "2601.01482v3",
+      "title": "Subcubic graphs without eigenvalues in $(-1, 1)$",
+      "authors": [
+        "Shenwei Huang",
+        "Zilin Jiang"
+      ],
+      "published": "2026-01-04",
+      "updated": "2026-08-28",
+      "journal_ref": "",
+      "doi": "",
+      "comment": "34 pages, 8 figures and 54 diagrams; revised version gives purely structural formulations of the classification theorems and adds ancillary Lean formalization"
+    },
+    "2005.05379": {
+      "id_versioned": "2005.05379v4",
+      "title": "Gap Sets for the Spectra of Cubic Graphs",
+      "authors": [
+        "Alicia J. Kollár",
+        "Peter Sarnak"
+      ],
+      "published": "2020-05-11",
+      "updated": "2021-01-15",
+      "journal_ref": "",
+      "doi": "",
+      "comment": ""
+    },
+    "2409.02678": {
+      "id_versioned": "2409.02678v1",
+      "title": "Cubic graphs with no eigenvalues in the interval (-1,1)",
+      "authors": [
+        "Krystal Guo",
+        "Gordon F. Royle"
+      ],
+      "published": "2024-09-04",
+      "updated": "2024-09-04",
+      "journal_ref": "",
+      "doi": "",
+      "comment": ""
+    },
+    "2502.13139": {
+      "id_versioned": "2502.13139v3",
+      "title": "Median eigenvalues of subcubic graphs",
+      "authors": [
+        "Hricha Acharya",
+        "Benjamin Jeter",
+        "Zilin Jiang"
+      ],
+      "published": "2025-02-18",
+      "updated": "2026-08-16",
+      "journal_ref": "",
+      "doi": "",
+      "comment": "59 pages, 9 figures and 167 diagrams; revised version expands several results to subcubic graphs, adds ancillary Lean formalization, and corrects several minor omissions in the lengthy case analysis"
+    },
+    "1309.7395": {
+      "id_versioned": "1309.7395v1",
+      "title": "Median eigenvalues of bipartite subcubic graphs",
+      "authors": [
+        "Bojan Mohar"
+      ],
+      "published": "2013-09-28",
+      "updated": "2013-09-28",
+      "journal_ref": "Combinator. Probab. Comp. 25 (2016) 768-790",
+      "doi": "10.1017/S0963548316000201",
+      "comment": "Accepted for publication in Combin. Probab. Comput"
+    },
+    "2311.01884": {
+      "id_versioned": "2311.01884v1",
+      "title": "A note on median eigenvalues of subcubic graphs",
+      "authors": [
+        "Yuzhenni Wang",
+        "Xiao-Dong Zhang"
+      ],
+      "published": "2023-11-03",
+      "updated": "2023-11-03",
+      "journal_ref": "Discrete Applied Mathematics, 2023",
+      "doi": "",
+      "comment": "6 pages, 1figure"
+    },
+    "1309.7025": {
+      "id_versioned": "1309.7025v2",
+      "title": "Large regular bipartite graphs with median eigenvalue 1",
+      "authors": [
+        "Krystal Guo",
+        "Bojan Mohar"
+      ],
+      "published": "2013-09-26",
+      "updated": "2014-04-08",
+      "journal_ref": "Linear Algebra and its Applications, Volume 449, 15 May 2014, Pages 68-75",
+      "doi": "10.1016/j.laa.2014.02.016.",
+      "comment": "Corrected Figure 1 and made minor changes"
+    }
+  },
+  "crossref": {
+    "Mohar2015HL": {
+      "title": "Median eigenvalues and the HOMO–LUMO index of graphs",
+      "authors": [
+        "Bojan Mohar"
+      ],
+      "container_title": "Journal of Combinatorial Theory, Series B",
+      "volume": "112",
+      "issue": "",
+      "page": "78-92",
+      "article_number": "",
+      "year": 2015,
+      "doi": "10.1016/j.jctb.2014.12.001",
+      "type": "journal-article"
+    },
+    "Mohar2016BipartiteSubcubic": {
+      "title": "Median Eigenvalues of Bipartite Subcubic Graphs",
+      "authors": [
+        "BOJAN MOHAR"
+      ],
+      "container_title": "Combinatorics, Probability and Computing",
+      "volume": "25",
+      "issue": "5",
+      "page": "768-790",
+      "article_number": "",
+      "year": 2016,
+      "doi": "10.1017/s0963548316000201",
+      "type": "journal-article"
+    },
+    "GuoMohar2014": {
+      "title": "Large regular bipartite graphs with median eigenvalue 1",
+      "authors": [
+        "Krystal Guo",
+        "Bojan Mohar"
+      ],
+      "container_title": "Linear Algebra and its Applications",
+      "volume": "449",
+      "issue": "",
+      "page": "68-75",
+      "article_number": "",
+      "year": 2014,
+      "doi": "10.1016/j.laa.2014.02.016",
+      "type": "journal-article"
+    },
+    "MoharTayfehRezaie2015": {
+      "title": "Median eigenvalues of bipartite graphs",
+      "authors": [
+        "Bojan Mohar",
+        "Behruz Tayfeh-Rezaie"
+      ],
+      "container_title": "Journal of Algebraic Combinatorics",
+      "volume": "41",
+      "issue": "3",
+      "page": "899-909",
+      "article_number": "",
+      "year": 2015,
+      "doi": "10.1007/s10801-014-0558-x",
+      "type": "journal-article"
+    },
+    "ClementeCornaro2016": {
+      "title": "Bounding the HL-index of a graph: a majorization approach",
+      "authors": [
+        "Gian Paolo Clemente",
+        "Alessandra Cornaro"
+      ],
+      "container_title": "Journal of Inequalities and Applications",
+      "volume": "2016",
+      "issue": "1",
+      "page": "",
+      "article_number": "285",
+      "year": 2016,
+      "doi": "10.1186/s13660-016-1234-6",
+      "type": "journal-article"
+    },
+    "BrinkmannGoedgebeurMcKay2012": {
+      "title": "The Generation of Fullerenes",
+      "authors": [
+        "Gunnar Brinkmann",
+        "Jan Goedgebeur",
+        "Brendan D. McKay"
+      ],
+      "container_title": "Journal of Chemical Information and Modeling",
+      "volume": "52",
+      "issue": "11",
+      "page": "2910-2918",
+      "article_number": "",
+      "year": 2012,
+      "doi": "10.1021/ci3003107",
+      "type": "journal-article"
+    },
+    "ChenWangZhang2025": {
+      "title": "Median eigenvalues of sparse subcubic graphs",
+      "authors": [
+        "Zhengbo Chen",
+        "Zhouningxin Wang",
+        "Xiao-Dong Zhang"
+      ],
+      "container_title": "Discrete Mathematics",
+      "volume": "348",
+      "issue": "12",
+      "page": "114611",
+      "article_number": "114611",
+      "year": 2025,
+      "doi": "10.1016/j.disc.2025.114611",
+      "type": "journal-article"
+    },
+    "KollarSarnak2021": {
+      "title": "Gap sets for the spectra of cubic graphs",
+      "authors": [
+        "Alicia Kollár",
+        "Peter Sarnak"
+      ],
+      "container_title": "Communications of the American Mathematical Society",
+      "volume": "1",
+      "issue": "1",
+      "page": "1-38",
+      "article_number": "",
+      "year": 2021,
+      "doi": "10.1090/cams/3",
+      "type": "journal-article"
+    },
+    "GuoRoyle2026": {
+      "title": "Cubic graphs with no eigenvalues in the interval (−1,1)",
+      "authors": [
+        "Krystal Guo",
+        "Gordon F. Royle"
+      ],
+      "container_title": "Journal of Combinatorial Theory, Series B",
+      "volume": "176",
+      "issue": "",
+      "page": "561-583",
+      "article_number": "",
+      "year": 2026,
+      "doi": "10.1016/j.jctb.2025.10.008",
+      "type": "journal-article"
+    },
+    "Doslic2003": {
+      "title": "Cyclical Edge-Connectivity of Fullerene Graphs and (k, 6)-Cages",
+      "authors": [
+        "Tomislav Došlić"
+      ],
+      "container_title": "Journal of Mathematical Chemistry",
+      "volume": "33",
+      "issue": "2",
+      "page": "103-112",
+      "year": 2003,
+      "doi": "10.1023/A:1023299815308",
+      "type": "journal-article"
+    },
+    "JaklicFowlerPisanski2012": {
+      "title": "HL-index of a graph",
+      "authors": [
+        "Gašper Jaklič",
+        "Patrick W. Fowler",
+        "Tomaž Pisanski"
+      ],
+      "container_title": "Ars Mathematica Contemporanea",
+      "volume": "5",
+      "issue": "1",
+      "page": "99-105",
+      "year": 2012,
+      "doi": "10.26493/1855-3974.180.65e",
+      "type": "journal-article"
+    },
+    "WangZhang2024": {
+      "title": "A Note on Median Eigenvalues of Subcubic Graphs",
+      "authors": [
+        "Yuzhenni Wang",
+        "Xiao-Dong Zhang"
+      ],
+      "container_title": "Discrete Applied Mathematics",
+      "volume": "342",
+      "page": "138-141",
+      "year": 2024,
+      "doi": "10.1016/j.dam.2023.09.015",
+      "type": "journal-article"
+    }
+  },
+  "manually_verified_no_doi": {
+    "FowlerPisanski2010Fullerenes": "Acta Chim. Slov. 57(3), 513-517 (2010) — no DOI",
+    "FowlerPisanski2010Chemical": "MATCH Commun. Math. Comput. Chem. 64(2), 373-390 (2010) — no DOI",
+    "LiLiShiGutman2013": "MATCH Commun. Math. Comput. Chem. 70(1), 85-96 (2013) — no DOI",
+    "Mohar2013BipartitePlanar": "MATCH Commun. Math. Comput. Chem. 70(1), 79-84 (2013) — no DOI",
+    "Benediktovich2014": "Dokl. Nats. Akad. Nauk Belarusi 58(4), 23-30 (2014) — no DOI",
+    "BrinkmannMcKay2007": "MATCH Commun. Math. Comput. Chem. 58(2), 323-357 (2007) — no DOI"
+  }
+}

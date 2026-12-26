@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HL}{\operatorname{HL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\phiinv}{\phi^{-1}}
+
+\title{Extremal HOMO--LUMO Indices, Elementary Trace-Moment Bounds,\\
+and Nanotube Asymptotics for Fullerenes}
+
+\author{Wangchaohong Ke\\
+\small School of Chemistry and Molecular Engineering,\\
+\small East China University of Science and Technology, Shanghai 200237, China\\
+\small \texttt{kewangchaohong@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite simple graph $G$ of order $n$ with adjacency eigenvalues
+$\lambda_1(G) \ge \lambda_2(G) \ge \dots \ge \lambda_n(G)$, the \emph{HOMO--LUMO index} (or
+\emph{HL-index}) introduced by Fowler, Jakli\v{c}, and Pisanski is
+$R(G) := \max\{|h_+(G)|,\, |h_-(G)|\}$, where $h_+(G) = \lambda_{\lfloor(n+1)/2\rfloor}(G)$ and
+$h_-(G) = \lambda_{\lceil(n+1)/2\rceil}(G)$ are the median eigenvalues.
+Following the resolution of Mohar's planar subcubic conjecture ($R(G) \le 1$) for connected subcubic
+graphs other than the Heawood graph by Acharya, Jeter, and Jiang (2025/2026), we investigate the
+sharper sub-unit and asymptotic behavior of $R(G)$ on \emph{fullerene graphs} $C_n$ (3-connected
+planar cubic graphs with twelve pentagonal and $n/2 - 10$ hexagonal faces) and girth-$5$ planar
+cubic graphs.
+
+First, we establish an elementary, self-contained proof that every fullerene $C_n$ ($n \ge 20$)
+satisfies $R(C_n) < \frac{13}{10} < \sqrt{2}$, using a single global sum-of-squares degree-$6$
+polynomial whose $x^5$ coefficient vanishes identically and whose positivity on $[13/10, 3]$ is
+certified by exact Bernstein decompositions on two subintervals. Alongside this, we prove
+block-diagonal disjoint-union stability $R(G_1 \sqcup G_2) \le \max\{R(G_1), R(G_2)\}$ and an
+odd-cycle-transversal (bipartization defect) Cauchy interlacing bound. All core spectral theorems
+and diagonal-dominance integer subspace certificates for $K_4$, the Petersen graph, $C_{20}$,
+extremal $C_{32}$, and $I_h\text{-}C_{60}$ are formalized in Lean~4.36.0 (Mathlib~v4.36.0) with
+zero \texttt{sorry} and zero \texttt{native\_decide}.
+
+Second, we report exhaustive OpenMP spectral censuses across all $1{,}456{,}598$ general fullerene
+isomers for $20 \le n \le 100$, all $578{,}806$ isolated-pentagon-rule (IPR) fullerene isomers for
+$60 \le n \le 140$, all $58{,}716$ three-connected planar cubic graphs for $4 \le n \le 22$, and
+all $310$ girth-$5$ three-connected planar cubic graphs for $20 \le n \le 38$, with extremals
+independently certified to $100$ decimal digits via \texttt{mpmath} and exact rational $LDL^\top$
+Sylvester inertia. Across the entire general fullerene census ($n \le 100$),
+$\max R(C_n) = \phiinv = (\sqrt{5}-1)/2 \approx 0.618033988750$, attained by exactly five isomers:
+one $C_{32}$, one $C_{44}$, two $C_{50}$ isomers, and buckminsterfullerene $I_h\text{-}C_{60}$
+(which is the unique maximizer of both $R$ and the HOMO--LUMO gap across all IPR fullerenes through
+$C_{140}$). Finally, parametric nanotube scans up to $n = 2000$ reveal a sharp asymptotic dichotomy:
+metallic $(6,0)$ and IPR $(5,5)$ capped nanotubes decay as $R(C_n) = O(n^{-1}) \to 0$, whereas
+semiconducting IPR $(10,0)$ tubes converge to their bulk Bloch band-gap edge
+$\gamma_{10,0} \approx 0.1755705046$ and non-IPR $(5,0)$ tubes converge to a cap-localized Tamm
+state at $0.2884561185$ inside the bulk gap $(-\phi^{-2}, +\phi^{-2})$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} HL-index, median eigenvalues, fullerenes, HOMO--LUMO gap,
+trace-moment bounds, carbon nanotubes, Lean~4 formalization.
+
+\noindent\textbf{MSC 2020:} 05C50, 05C10, 05C92, 15A18, 68V20.
+
+\section{Introduction and Open-Status Positioning}
+
+In H\"uckel molecular orbital (HMO) theory, the $\pi$-electron energy levels of a conjugated carbon
+skeleton $G$ of order $n$ are determined by the eigenvalues
+$\lambda_1(G) \ge \lambda_2(G) \ge \dots \ge \lambda_n(G)$ of its adjacency matrix $A(G)$.
+Setting $h = \lfloor(n+1)/2\rfloor$ and $\ell = \lceil(n+1)/2\rceil$, the \emph{median eigenvalues}
+are $h_+(G) := \lambda_h(G)$ and $h_-(G) := \lambda_\ell(G)$, and the \emph{HOMO--LUMO gap} is
+$\Delta_{\mathrm{HL}}(G) := h_+(G) - h_-(G) \ge 0$. Motivated by computational HOMO--LUMO maps for
+chemical graphs and fullerenes~\cite{FowlerPisanski2010Chemical,FowlerPisanski2010Fullerenes},
+Jakli\v{c}, Fowler, and Pisanski~\cite{JaklicFowlerPisanski2012} formalized the \emph{HL-index}
+\begin{equation}
+  R(G) := \max\bigl\{ |h_+(G)|,\, |h_-(G)| \bigr\}.
+\end{equation}
+Fowler and Pisanski conjectured that all but finitely many connected subcubic graphs
+($\Delta(G) \le 3$) satisfy $R(G) \le 1$, lying within the \emph{chemical triangle}
+$-1 \le h_-(G) \le h_+(G) \le 1$. Subsequent advances established $R(G) \le 1$ for bipartite planar
+subcubic graphs~\cite{Mohar2013BipartitePlanar}, outerplanar subcubic
+graphs~\cite{Benediktovich2014}, general subcubic graphs up to $\sqrt{2}$~\cite{Mohar2015HL},
+bipartite subcubic graphs except the Heawood graph~\cite{Mohar2016BipartiteSubcubic} (with sharp
+examples from~\cite{GuoMohar2014}), $K_4$-minor-free subcubic graphs~\cite{WangZhang2024}, and
+sparse subcubic graphs with $\operatorname{mad}(G) < 44/17$ or girth at least
+$8$~\cite{ChenWangZhang2025}. Spectral bounds for higher maximum degree and average degree were
+developed in~\cite{MoharTayfehRezaie2015,ClementeCornaro2016,LiLiShiGutman2013}, while maximal
+spectral gap sets around $(-1,1)$ were classified
+in~\cite{KollarSarnak2021,GuoRoyle2026,HuangJiang2026}.
+
+Most recently, Acharya, Jeter, and Jiang~\cite{AcharyaJeterJiang2025} settled both the
+Fowler--Pisanski conjecture and Mohar's planar subcubic conjecture~\cite{Mohar2015HL}, proving that
+every connected subcubic graph other than the non-planar Heawood graph (which has median eigenvalues
+$\pm\sqrt{2}$) satisfies $R(G) \le 1$. This resolution is independently cited as settled in the
+2026 works of Acharya, Jiang, and Zhang~\cite{AcharyaJiangZhang2026} and Chen, Wang, and
+Zhang~\cite{ChenWangZhang2026}.
+
+\paragraph{Scope of this work.}
+Because the general conjecture $R(G) \le 1$ for planar subcubic graphs is now resolved
+externally~\cite{AcharyaJeterJiang2025}, this paper focuses on three complementary directions that
+remain open as of December~2026:
+\begin{enumerate}
+  \item \textbf{Elementary sub-$\sqrt{2}$ bounds and formal foundations.} We give a completely
+    self-contained, 15-line proof that every fullerene $C_n$ ($n \ge 20$) satisfies
+    $R(C_n) < 13/10 < \sqrt{2}$ using a single global sum-of-squares degree-$6$ polynomial,
+    together with disjoint-union stability (bridging connected theorems to disconnected graphs) and
+    a Cauchy-interlacing odd-cycle-transversal bound. These theorems and kernel-verified
+    subspace certificates for key extremal graphs are formalized in Lean~4.36.0.
+  \item \textbf{Exhaustive certified fullerene and girth-$5$ censuses.} Using
+    \texttt{buckygen}~\cite{BrinkmannGoedgebeurMcKay2012} and
+    \texttt{plantri}~\cite{BrinkmannMcKay2007}, we exhaustively scan $1{,}456{,}598$ general
+    fullerenes ($20 \le n \le 100$), $578{,}806$ IPR fullerenes ($60 \le n \le 140$),
+    $58{,}716$ three-connected planar cubic graphs ($4 \le n \le 22$), and $310$ girth-$5$
+    three-connected planar cubic graphs ($20 \le n \le 38$), certifying extremal spectra to $100$
+    decimal digits and exact rational Sylvester inertia.
+  \item \textbf{Asymptotic nanotube dichotomy.} We demonstrate that although every fullerene
+    contains exactly twelve pentagonal defects inside a growing hexagonal lattice, $R(C_n)$ does
+    not vanish universally as $n \to \infty$: capped semiconducting nanotubes converge to strictly
+    positive limits governed either by the bulk Bloch band-gap edge $\gamma_{p,q}$ or by
+    cap-localized Tamm states inside $(-\gamma_{p,q}, +\gamma_{p,q})$.
+\end{enumerate}
+
+Throughout, we explicitly distinguish: (i) external results cited from~\cite{AcharyaJeterJiang2025}
+(not re-proved here), (ii) unconditional theorems proved in Section~\ref{sec:theory} and verified
+in Lean~4.36.0, and (iii) exact exhaustive computational censuses over finite ranges of $n$.
+
+\section{Analytical Bounds and Formal Framework}\label{sec:theory}
+
+Let $A \in \R^{n \times n}$ be real symmetric with sorted eigenvalues
+$\lambda_1(A) \ge \lambda_2(A) \ge \dots \ge \lambda_n(A)$, and write
+$h_+(A) = \lambda_{\lfloor(n+1)/2\rfloor}(A)$, $h_-(A) = \lambda_{\lceil(n+1)/2\rceil}(A)$, and
+$R(A) = \max\{|h_+(A)|, |h_-(A)|\}$. In 0-based Lean indexing, these correspond to
+$\lfloor(n-1)/2\rfloor$ and $\lfloor n/2\rfloor$.
+
+\subsection{Dimension-Intersection Bounds and Diagonal-Dominance Certificates}
+
+\begin{lemma}[Courant--Fischer dimension intersection]\label{lem:cf}
+Let $A \in \R^{n \times n}$ be symmetric and let $W \subseteq \R^n$ be a linear subspace of
+dimension $m$ ($1 \le m \le n$).
+\begin{enumerate}
+  \item If $x^\top A x < \alpha \|x\|_2^2$ for all nonzero $x \in W$, then
+    $\lambda_{n - m + 1}(A) < \alpha$. The same implication holds with $\le$.
+  \item If $\beta \|x\|_2^2 < x^\top A x$ for all nonzero $x \in W$, then
+    $\beta < \lambda_m(A)$. The same implication holds with $\le$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E_{\ge k} = \operatorname{span}\{v_1, \dots, v_k\}$ be the span of the first $k = n - m + 1$
+orthonormal eigenvectors of $A$. Since $\dim W + \dim E_{\ge k} = n + 1 > n$, there exists a
+nonzero vector $x \in W \cap E_{\ge k}$. Expanding $x = \sum_{i=1}^k c_i v_i$ yields
+$\lambda_k(A) \|x\|_2^2 \le \sum_{i=1}^k \lambda_i(A) c_i^2 = x^\top A x < \alpha \|x\|_2^2$,
+giving $\lambda_k(A) < \alpha$. The non-strict version follows by contradiction, and (2) follows by
+applying (1) to $-A$ using $\lambda_i(-A) = -\lambda_{n+1-i}(A)$.
+\end{proof}
+
+To verify Lemma~\ref{lem:cf} inside the Lean~4 kernel without determinant blow-up or kernel-bypass
+tactics, we pair rounded integer approximate eigenvectors $U \in \Z^{n \times m}$ with strict
+diagonal dominance.
+
+\begin{proposition}[Integer subspace certificate]\label{prop:cert}
+Let $A \in \Z^{n \times n}$ be symmetric, $U \in \Z^{n \times m}$ ($1 \le m \le n$), and
+$p, q \in \Z$ with $p > 0$. Define $Q := U^\top (q I_n - p A) U \in \Z^{m \times m}$. If
+$Q$ is symmetric and strictly diagonally dominant, i.e.,
+$\sum_{b \ne a} |Q_{ab}| < Q_{aa}$ for every $a \in \{1,\dots,m\}$, then
+$\lambda_{n - m + 1}(A) < q/p$.
+\end{proposition}
+
+\begin{proof}
+Strict diagonal dominance implies $y^\top Q y \ge \sum_{a=1}^m (Q_{aa} - \sum_{b \ne a}|Q_{ab}|)
+y_a^2 > 0$ for every $y \in \R^m \setminus \{0\}$. Since $y^\top Q y = q \|Uy\|_2^2 - p
+(Uy)^\top A (Uy)$, it follows immediately that $\ker(U) = \{0\}$ (so $\dim(\operatorname{range} U)
+= m$) and $x^\top A x < (q/p) \|x\|_2^2$ for every nonzero $x \in \operatorname{range} U$.
+Lemma~\ref{lem:cf}(1) concludes the proof.
+\end{proof}
+
+\subsection{Disjoint-Union Stability and Bipartization Defect}
+
+\begin{theorem}[Component stability]\label{thm:union}
+Let $G_1$ and $G_2$ be simple graphs of orders $n_1, n_2 \ge 1$. If $R(G_1) \le b$ and
+$R(G_2) \le b$, then $R(G_1 \sqcup G_2) \le b$.
+\end{theorem}
+
+\begin{proof}
+The adjacency matrix of $G_1 \sqcup G_2$ is block-diagonal $A = \operatorname{diag}(A_1, A_2)$.
+For $r \in \{1,2\}$, the hypothesis $h_+(A_r) \le b$ yields a subspace $W_r \subseteq \R^{n_r}$ of
+dimension $m_r = n_r - \lfloor(n_r-1)/2\rfloor$ on which $x_r^\top A_r x_r \le b \|x_r\|_2^2$.
+Their orthogonal direct sum $W = W_1 \oplus W_2 \subseteq \R^{n_1 + n_2}$ has dimension $m_1 + m_2$
+and satisfies $z^\top A z \le b \|z\|_2^2$. Because
+$(n_1 + n_2) - (m_1 + m_2) = \lfloor(n_1-1)/2\rfloor + \lfloor(n_2-1)/2\rfloor \le
+\lfloor(n_1 + n_2 - 1)/2\rfloor$, Lemma~\ref{lem:cf}(1) and eigenvalue monotonicity imply
+$h_+(A) \le b$. Applying the same argument to $-A_1$ and $-A_2$ gives $-b \le h_-(A)$.
+\end{proof}
+
+\begin{theorem}[Odd-cycle-transversal bound]\label{thm:oct}
+Let $G$ be a graph of order $n \ge 1$, and suppose deleting $s \le \lfloor(n-1)/2\rfloor$ vertices
+yields a bipartite induced subgraph $G_{\mathrm{bip}}$ of order $n - s$. Then
+\begin{equation}
+  R(G) \le \lambda_{\lfloor(n+1)/2\rfloor - s}(G_{\mathrm{bip}}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Cauchy interlacing (proved in Lean~4.36.0 via Lemma~\ref{lem:cf} applied to coordinate zero-extension)
+gives $\lambda_{i+s}(G) \le \lambda_i(G_{\mathrm{bip}}) \le \lambda_i(G)$ for $1 \le i \le n - s$.
+Setting $i = h - s$ (with $h = \lfloor(n+1)/2\rfloor$) yields
+$h_+(G) = \lambda_h(G) \le \lambda_{h-s}(G_{\mathrm{bip}})$. Since $G_{\mathrm{bip}}$ is bipartite,
+its spectrum is symmetric around $0$, so $\lambda_{n - s + 1 - (h-s)}(G_{\mathrm{bip}}) =
+-\lambda_{h-s}(G_{\mathrm{bip}})$. Noting $n + 1 - h = \lceil(n+1)/2\rceil = \ell$, interlacing at
+$i = \ell$ gives $-\lambda_{h-s}(G_{\mathrm{bip}}) = \lambda_\ell(G_{\mathrm{bip}}) \le
+\lambda_\ell(G) = h_-(G)$.
+\end{proof}
+
+\subsection{An Elementary Sub-\texorpdfstring{$\sqrt{2}$}{sqrt(2)} Fullerene Bound}
+
+Every fullerene $C_n$ ($n \ge 20$) is $3$-regular, triangle-free, and $4$-cycle-free, with exactly
+$c_5 = 12$ pentagonal faces and $c_6 = n/2 - 10$ hexagonal faces. Because every fullerene is
+cyclically $5$-edge-connected~\cite{Doslic2003}, it contains no non-facial $5$-cycle or $6$-cycle:
+any such cycle $C$ divides the sphere into two regions each receiving at most $3$ edges (or at most
+$3$ edges on one side when $|C|=6$ and two vertices have neighbors inside), forcing a small edge
+cut whose interior cannot contain a cycle and therefore reduces to a single vertex creating a
+triangle or $4$-cycle, contradicting girth~$5$. Consequently, $c_5$ and $c_6$ count \emph{all}
+$5$- and $6$-cycles of $C_n$, and enumerating closed walks of lengths $k \le 6$ gives the exact
+spectral moments
+\begin{equation}\label{eq:fullerene-moments}
+\begin{aligned}
+  \sum_{i=1}^n \lambda_i &= 0, &
+  \sum_{i=1}^n \lambda_i^2 &= 3n, &
+  \sum_{i=1}^n \lambda_i^3 &= 0, \\
+  \sum_{i=1}^n \lambda_i^4 &= 15n, &
+  \sum_{i=1}^n \lambda_i^5 &= 10c_5 = 120, &
+  \sum_{i=1}^n \lambda_i^6 &= 87n + 12c_6 = 93n - 120.
+\end{aligned}
+\end{equation}
+Notice that the Petersen graph ($n=10$, girth~$5$, $12$ pentagons) satisfies the same moment ratios
+except $\frac{1}{n}\sum \lambda_i^5 = 12$ and $\frac{1}{n}\sum \lambda_i^6 = 81$, and achieves
+$R(\mathrm{Petersen}) = 1$. Even without invoking~\cite{AcharyaJeterJiang2025}, the moments
+\eqref{eq:fullerene-moments} yield a short, elementary proof strictly below $\sqrt{2}$.
+
+\begin{theorem}[Universal elementary fullerene bound]\label{thm:moment}
+Let $n \ge 1$ and let $\lambda_1 \ge \dots \ge \lambda_n$ be real numbers in $[-3, 3]$ satisfying
+$\sum \lambda_i = 0$, $\sum \lambda_i^2 = 3n$, $\sum \lambda_i^3 = 0$, $\sum \lambda_i^4 = 15n$,
+and $\sum \lambda_i^6 \le 93n$. Then
+\begin{equation}
+  -\frac{13}{10} < \lambda_{\lceil(n+1)/2\rceil} \le \lambda_{\lfloor(n+1)/2\rfloor} < \frac{13}{10}
+  < \sqrt{2}.
+\end{equation}
+In particular, every fullerene $C_n$ ($n \ge 20$) satisfies $R(C_n) < 13/10 < \sqrt{2}$.
+\end{theorem}
+
+\begin{proof}
+Consider the global sum-of-squares degree-$6$ polynomial
+\begin{equation}
+  P(x) := \Bigl(x + \frac{9}{4}\Bigr)^2 \Bigl(x + \frac{3}{4}\Bigr)^2
+          \Bigl((x - 3)^2 + \frac{9}{16}\Bigr)
+        = \frac{111537}{4096} + \frac{5103}{64}x + \frac{15471}{256}x^2
+          - \frac{27}{4}x^3 - \frac{225}{16}x^4 + x^6.
+\end{equation}
+Observe that $P(x) \ge 0$ for all $x \in \R$, and its $x^5$ coefficient vanishes identically because
+$2(\frac{9}{4} + \frac{3}{4} - 3) = 0$. Therefore, summing $P$ over $\lambda_1, \dots, \lambda_n$
+requires no bound on $\sum \lambda_i^5$ at all and yields
+\begin{equation}
+  \sum_{i=1}^n P(\lambda_i)
+  \le \Bigl(\frac{111537}{4096} + 3\cdot\frac{15471}{256} - 15\cdot\frac{225}{16} + 93\Bigr) n
+  = \frac{371073}{4096}\, n < 91n = \frac{182}{2}\, n.
+\end{equation}
+On $[13/10, 3]$, we claim $P(x) \ge 182$. Splitting $[13/10, 3] = [13/10, 5/2] \cup [5/2, 3]$ and
+substituting $x = \frac{13}{10} + \frac{6}{5}t$ (resp.\ $x = \frac{5}{2} + \frac{1}{2}t$) with
+$t \in [0,1]$, all seven degree-$6$ Bernstein coefficients of $P(x) - 182$ are strictly positive:
+\begin{itemize}
+  \item on $[13/10, 5/2]$: $\bigl(\frac{54484901}{64000000},\, \frac{54063197}{2560000},\,
+    \frac{89814413}{2560000},\, \frac{101484797}{2560000},\, \frac{17024137}{512000},\,
+    \frac{392353}{20480},\, \frac{47645}{4096}\bigr)$;
+  \item on $[5/2, 3]$: $\bigl(\frac{47645}{4096},\, \frac{34801}{4096},\,
+    \frac{133133}{20480},\, \frac{27349}{4096},\, \frac{212777}{20480},\,
+    \frac{79513}{4096},\, \frac{147553}{4096}\bigr)$.
+\end{itemize}
+If $\lambda_h \ge 13/10$, then at least $h \ge n/2$ eigenvalues lie in $[13/10, 3]$, yielding
+$\sum P(\lambda_i) \ge 182 h \ge 91n$, a contradiction. Applying the exact same argument to the
+reversed negated spectrum $-\lambda_n \ge \dots \ge -\lambda_1$ (which preserves all even moments
+and flips the odd moments, both equal to $0$) gives $\lambda_\ell > -13/10$.
+\end{proof}
+
+\section{Exhaustive Spectral Censuses and High-Precision Certification}
+
+\subsection{Generators, OpenMP Engine, and Scaling}
+
+We compiled \texttt{buckygen}~\cite{BrinkmannGoedgebeurMcKay2012} and
+\texttt{plantri}~5.5~\cite{BrinkmannMcKay2007} with \texttt{gcc -O3 -std=gnu17 -march=native} and
+verified exact isomer counts against OEIS~A007894 ($C_{20}$: $1$, $C_{40}$: $40$, $C_{60}$: $1812$,
+$C_{70}$: $8149$, $C_{80}$: $31924$, $C_{100}$: $285914$) and OEIS~A057210 (IPR $C_{60}$: $1$,
+$C_{70}$: $1$, $C_{80}$: $7$, $C_{120}$: $10774$). Our dependency-free C++17 OpenMP scanner parses
+binary \texttt{planar\_code} directly from generator pipes and computes full adjacency spectra via
+Householder tridiagonalization (\texttt{tred2}) and implicit Wilkinson-shifted QL iteration
+(\texttt{tql1}). On all $31{,}924$ isomers of $C_{80}$, throughput scales from
+$4{,}545$ graphs/s ($1$ thread, $7.02$\,s) to $15{,}596$ graphs/s ($4$ threads, $2.05$\,s),
+$29{,}656$ graphs/s ($12$ threads, $1.08$\,s), and $40{,}998$ graphs/s ($24$ threads, $0.78$\,s;
+$9.02\times$ speedup).
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Summary of exhaustive spectral censuses. Column ``$\#\{R > 1\}$'' counts any graph with
+$R(G) > 1 + 10^{-9}$. All top extremals were re-certified at $100$-digit \texttt{mpmath} precision
+and exact rational $LDL^\top$ inertia.}\label{tab:censuses}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Graph Class & Order Range & Graphs & $\#\{R>1\}$ & $\max R(G)$ & $\min R(G)$ & Time (s) \\
+\midrule
+General fullerenes $C_n$ & $20 \le n \le 100$ & $1{,}456{,}598$ & $0$ & $0.618034$ & $0.000000$ & $58.66$ \\
+IPR fullerenes $C_n$     & $60 \le n \le 140$ & $578{,}806$     & $0$ & $0.618034$ & $0.111332$ & $59.62$ \\
+Girth-$5$ 3-conn.\ planar cubic & $20 \le n \le 38$ & $310$     & $0$ & $0.618034$ & $0.000000$ & $0.04$ \\
+All 3-conn.\ planar cubic & $4 \le n \le 22$  & $58{,}716$      & $0$ & $1.000000$ & $0.000000$ & $0.23$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Golden-Ratio-Conjugate Extremal Fullerenes}
+
+Table~\ref{tab:censuses} and Figure~\ref{fig:census} summarize the complete censuses. Across all
+$1{,}456{,}598$ general fullerenes with $20 \le n \le 100$, every single isomer satisfies
+$R(C_n) \le \phiinv = \frac{\sqrt{5}-1}{2} \approx 0.61803398874989484820\dots$, and remarkably,
+\emph{exactly five} isomers attain $R(C_n) = \phiinv$ (Table~\ref{tab:top10}). The sixth-highest
+value drops sharply by $0.046$ to $I_h$/IPR $C_{84}$ ($R \approx 0.57199327$).
+
+\begin{table}[htbp]
+\centering
+\caption{Top ten general fullerenes ($20 \le n \le 100$) ordered by HL-index $R(C_n)$, certified
+to $100$ decimal digits via \texttt{mpmath.eigsy}. Column $e_{55}$ gives the number of
+pentagon--pentagon adjacency edges.}\label{tab:top10}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Rank & $n$ & Isomer idx & $e_{55}$ & $h_+(C_n)$ & $h_-(C_n)$ & Shell Type \\
+\midrule
+1 & $50$ & $253$   & $6$  & $+0.618033988750\ (\phiinv)$ & $+0.150102491282$ & pseudo-closed \\
+2 & $32$ & $3$     & $15$ & $+0.618033988750\ (\phiinv)$ & $+0.254101688365$ & pseudo-closed \\
+3 & $50$ & $211$   & $6$  & $+0.618033988750\ (\phiinv)$ & $+0.253867870046$ & pseudo-closed \\
+4 & $60$ & $1753$  & $0$  & $+0.618033988750\ (\phiinv)$ & $-0.138564265110$ & properly closed \\
+5 & $44$ & $7$     & $9$  & $+0.618033988750\ (\phiinv)$ & $+0.193936566475$ & pseudo-closed \\
+6 & $84$ & $51103$ & $0$  & $+0.571993268316$            & $-0.124210152180$ & properly closed \\
+7 & $44$ & $73$    & $9$  & $+0.568604971332$            & $+0.257872124338$ & pseudo-closed \\
+8 & $44$ & $65$    & $10$ & $+0.567507091142$            & $+0.308644022405$ & pseudo-closed \\
+9 & $44$ & $80$    & $12$ & $+0.567507091142$            & $+0.360780200859$ & pseudo-closed \\
+10 & $72$ & $10950$ & $0$ & $+0.563728922218$            & $-0.138564265110$ & properly closed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among all $578{,}806$ IPR fullerenes through $C_{140}$, buckminsterfullerene $I_h\text{-}C_{60}$
+is the \emph{unique} global maximizer of both $R(C_n) = \phiinv$ and the HOMO--LUMO gap
+$\Delta_{\mathrm{HL}}(C_n) \approx 0.7565982539$. In contrast, among general $3$-connected planar
+cubic graphs where triangles and quadrangles are allowed, $R(G) = 1$ occurs repeatedly ($n = 4, 8,
+12, 14, 16, 20, 22$), driven by $h_-(G) = -1$ (e.g., $K_4$ at $(-1,-1)$). Removing triangles and
+quadrangles immediately drops the extremal envelope: among all $310$ girth-$5$ $3$-connected
+planar cubic graphs with $20 \le n \le 38$, $\max R(G) = \phiinv$ is attained uniquely by the same
+$32$-vertex fullerene isomer.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_fullerene_homolumo_census.pdf}
+\caption{Exhaustive HL-index censuses across fullerenes and planar cubic graphs.
+(a) Envelope of $R(C_n)$ for general fullerenes ($n \le 100$), IPR fullerenes ($n \le 140$), and
+girth-$5$ three-connected planar cubic graphs ($n \le 38$). The five global maximizers all sit at
+$\phiinv = (\sqrt{5}-1)/2$.
+(b) Extremal median-eigenvalue pairs $(h_+(G), h_-(G))$ inside the chemical
+triangle.}\label{fig:census}
+\end{figure}
+
+\begin{conjecture}[Fullerene golden-ratio bound]\label{conj:phi}
+Every fullerene graph $C_n$ ($n \ge 20$) satisfies $R(C_n) \le \phiinv = \frac{\sqrt{5}-1}{2}$,
+with equality achieved among IPR fullerenes uniquely by $I_h\text{-}C_{60}$.
+\end{conjecture}
+
+\section{Asymptotic Metallic/Semiconducting Dichotomy for Capped Nanotubes}
+
+Because every fullerene contains only $12$ pentagons embedded in $n/2 - 10$ hexagons, one might
+expect $R(C_n) \to 0$ as $n \to \infty$. By constructing exact parametric capped $(p,q)$ fullerene
+nanotube families up to $n = 2000$ (verified $3$-regular, connected, triangle-free,
+$4$-cycle-free, with $\tr(A^5) = 120$), we demonstrate that this fails sharply for semiconducting
+chiralities ($p - q \not\equiv 0 \pmod 3$). Figure~\ref{fig:nanotubes} and Table~\ref{tab:tubes}
+show two distinct mechanisms keeping $R(C_n)$ bounded away from $0$:
+\begin{enumerate}
+  \item \textbf{Metallic tubes ($p - q \equiv 0 \pmod 3$).} For both non-IPR $(6,0)$ zigzag tubes
+    ($C_{24 + 12k}$) and IPR $(5,5)$ armchair tubes ($C_{60 + 10k}$, generalizing $I_h\text{-}C_{60}$
+    and $D_{5h}\text{-}C_{70}$), $R(C_n)$ decays as $O(n^{-1}) \to 0$.
+  \item \textbf{Semiconducting bulk-edge convergence.} For the exact IPR $(10,0)$ zigzag fullerene
+    family ($C_{80 + 20k}$), $R(C_n)$ approaches the bipartite graphene Bloch band-gap edge
+    $\gamma_{10,0} = \min_{0 \le m < 10} \bigl|2|\cos(\pi m / 10)| - 1\bigr| \approx 0.1755705046$.
+  \item \textbf{Cap-localized Tamm boundary states.} For the $D_{5h}/D_{5d}$ capped $(5,0)$ zigzag
+    family ($C_{20 + 10k}$), the bulk Bloch gap edge is $\gamma_{5,0} = \phi^{-2} =
+    (3-\sqrt{5})/2 \approx 0.3819660113$, yet $R(C_n)$ converges exponentially fast to
+    $0.2884561185$---an eigenvalue whose eigenvector at $n = 400$ carries $74.7\%$ of its $\ell^2$
+    probability weight on the $25$ vertices at each polar cap!
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Selected values of $R(C_n)$ along exact capped nanotube fullerene families up to
+$n \approx 2000$, contrasted with the infinite bipartite Bloch band-gap edge
+$\gamma_{p,q}$.}\label{tab:tubes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Metallic? & $\gamma_{p,q}$ & $n \approx 100$ & $n \approx 500$ & $n \approx 2000$ \\
+\midrule
+$(5,0)$ zigzag $C_{20+10k}$       & No  & $0.381966$ & $0.306999$ & $0.288456$ & $0.288456$ \\
+$(10,0)$ IPR zigzag $C_{80+20k}$  & No  & $0.175571$ & $0.304208$ & $0.216065^\ast$ & $0.181415$ \\
+$(6,0)$ zigzag $C_{24+12k}$       & Yes & $0.000000$ & $0.312869^\dagger$ & $0.062822^\ddagger$ & $0.018925$ \\
+$(5,5)$ IPR armchair $C_{60+10k}$ & Yes & $0.000000$ & $0.350070$ & $0.036785$ & $0.009101$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{$^\ast$Evaluated at $n=600$; $^\dagger$at $n=120$; $^\ddagger$at $n=600$.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_nanotube_dichotomy.pdf}
+\caption{Asymptotic HL-index dichotomy along capped fullerene nanotubes up to $n = 2000$.
+(a) Semiconducting $(5,0)$ and IPR $(10,0)$ tubes stay bounded strictly away from $0$, whereas
+metallic $(6,0)$ and IPR $(5,5)$ tubes decay toward $0$.
+(b) Log--log convergence residuals $|R(C_n) - R_\infty|$ confirming $O(n^{-1})$ scaling for metallic
+tubes and rapid convergence to the positive limit for semiconducting tubes.}\label{fig:nanotubes}
+\end{figure}
+
+\section{Lean 4.36.0 Formalization and Reproducibility}
+
+The formal library \texttt{Track7HLIndex} (Lean~4.36.0, Mathlib~v4.36.0) comprises six modular
+proof files and an axiom audit module: \texttt{Basic.lean} (adjacency matrices, sorted eigenvalues,
+median indices, and trace identity), \texttt{SubspaceCertificate.lean} (Lemma~\ref{lem:cf},
+negation symmetry, diagonal dominance, and Proposition~\ref{prop:cert}),
+\texttt{TraceMomentBound.lean} (Theorem~\ref{thm:moment}, formalized at the matrix level taking
+the closed-walk moment identities~\eqref{eq:fullerene-moments} as hypotheses; their graph-theoretic
+derivation from cyclical $5$-edge-connectivity is established in Section~2.3),
+\texttt{ComponentReduction.lean} (Theorem~\ref{thm:union}), \texttt{InterlacingAndDefect.lean}
+(Cauchy interlacing, bipartite symmetry, and Theorem~\ref{thm:oct}), and
+\texttt{FullereneCertificates.lean} (kernel-verified structural certificates using
+\texttt{finSumInt} and per-row split 3-neighbor adjacency/subspace arrays for $K_4$
+($999/1000 < R(K_4) < 1001/1000$), the Petersen graph
+($999/1000 < R(\mathrm{Petersen}) < 1001/1000$), $C_{20}$ ($R(C_{20}) < 10^{-5}$), extremal
+$C_{32}$ ($618033/10^6 < h_+(C_{32}) < 618035/10^6$, $h_-(C_{32}) > 1/4$), and $I_h\text{-}C_{60}$
+($618033/10^6 < h_+(C_{60}) < 618035/10^6$, $h_-(C_{60}) > -7/50$), certifying $3$-regularity and
+girth $\ge 5$ inside the Lean kernel while planarity and facial structure of the fullerene adjacency
+lists are supplied by \texttt{buckygen}). Moreover, via the Rayleigh-filtered bridge theorem
+\texttt{checkPhiRoot\_sound}, the integer witnesses $w \ne 0$ satisfying $(A^2 + A - I)w = 0$ yield
+exact real eigenvalue theorems \texttt{c32\_has\_phiInv\_eigenvalue} and
+\texttt{c60\_has\_phiInv\_eigenvalue}, formally proving that $\phiinv = (\sqrt{5}-1)/2$ is an exact
+adjacency eigenvalue of both $C_{32}$ and $I_h\text{-}C_{60}$.
+
+Every theorem is audited via \texttt{\#print axioms} and depends strictly on subsets of the three
+standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry},
+zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms. All numerical censuses,
+$100$-digit \texttt{mpmath} certifications, exact rational $LDL^\top$ inertia brackets, figures,
+and checksums are reproduced end-to-end by \texttt{bash verify.sh --check}.
+
+\section*{Declarations}
+
+\paragraph{Funding.}
+This research received no external funding.
+
+\paragraph{Competing Interests.}
+The author declares no competing financial or non-financial interests.
+
+\paragraph{AI Assistance Disclosure.}
+AI-assisted tooling was used to draft literature cross-check scripts, C++/Python computational
+pipelines, and Lean~4.36.0 formal proof skeletons. All mathematical proofs, bibliographic entries
+(verified against Crossref and arXiv APIs), numerical computations (certified at $100$-digit
+precision and via exact rational $LDL^\top$ inertia), and Lean~4 theorems (compiled and audited via
+\texttt{\#print axioms}) were independently verified.
+
+\paragraph{Data and Code Availability.}
+All source code (\texttt{src/}), exact JSON census and certification outputs (\texttt{results/}),
+Lean~4.36.0 formalization (\texttt{lean/}), manuscript sources (\texttt{paper/}), verification
+logs (\texttt{logs/}), and SHA-256 checksums (\texttt{SHA256SUMS.txt}) are publicly archived at
+\url{https://github.com/aaddbda/fullerene-hl-index-lean}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
