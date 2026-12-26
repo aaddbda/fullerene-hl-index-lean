@@ -5,6 +5,14 @@ version: 1.0.0
 date-released: 2026-12-26
 license: Apache-2.0
 repository-code: "https://github.com/aaddbda/fullerene-hl-index-lean"
+doi: 10.5281/zenodo.25656445
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25656445"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25656447"
+    description: "Zenodo Version DOI (v1.0.0)"
 authors:
   - family-names: Ke
     given-names: Wangchaohong
